@@ -645,8 +645,18 @@ ul, ol { padding-left: 1.25em; margin: 0 0 var(--space-4); }
 
 /* ---------- header logo slot (left of the nav, links home, scales down on mobile) ---------- */
 .header-brand { display: flex; align-items: center; gap: var(--space-3); flex: none; text-decoration: none; }
-.logo-img { display: block; height: 46px; width: auto; max-width: 160px; object-fit: contain; }
-
+.logo-img {
+  display: block;
+  height: 72px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+}
+@media (max-width:768px) {
+  .logo-img {
+    height: 52px;
+  }
+}
 /* ---------- product detail page ---------- */
 /* 【一.3】左图右信息布局；移动端图片在上、文字按钮在下 */
 .pd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-7); align-items: start; }
