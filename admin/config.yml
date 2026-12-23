@@ -28,7 +28,7 @@
 
 backend:
   name: github
-  repo: your-github-username/tobuyfashion-site   # <-- replace with your GitHub repo
+  repo: sallydefu-cell/tobuyfashion-END   # <-- replace with your GitHub repo
   branch: main
 
 media_folder: "assets/uploads"
