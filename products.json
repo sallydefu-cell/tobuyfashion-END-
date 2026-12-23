@@ -1,0 +1,204 @@
+{
+  "products": [
+    {
+      "category": "Bracelets",
+      "name": "Bracelets",
+      "image": "/assets/images/products/bracelets01.jpg"
+    },
+    {
+      "category": "Bracelets",
+      "name": "Bracelets",
+      "image": "/assets/images/products/bracelets02.jpg"
+    },
+    {
+      "category": "Bracelets",
+      "name": "Bracelets",
+      "image": "/assets/images/products/bracelets03.jpg"
+    },
+    {
+      "category": "Bracelets",
+      "name": "Bracelets",
+      "image": "/assets/images/products/bracelets04.jpg"
+    },
+    {
+      "category": "Bracelets",
+      "name": "Bracelets",
+      "image": "/assets/images/products/bracelets05.jpg"
+    },
+    {
+      "category": "Bracelets",
+      "name": "Bracelets",
+      "image": "/assets/images/products/bracelets06.jpg"
+    },
+    {
+      "category": "Bracelets",
+      "name": "Bracelets",
+      "image": "/assets/images/products/bracelets07.jpg"
+    },
+    {
+      "category": "Bracelets",
+      "name": "Bracelets",
+      "image": "/assets/images/products/bracelets08.jpg"
+    },
+    {
+      "category": "Hair Accessories",
+      "name": "Hair Accessories",
+      "image": "/assets/images/products/hair01.jpg"
+    },
+    {
+      "category": "Hair Accessories",
+      "name": "Hair Accessories",
+      "image": "/assets/images/products/hair02.jpg"
+    },
+    {
+      "category": "Hair Accessories",
+      "name": "Hair Accessories",
+      "image": "/assets/images/products/hair03.jpg"
+    },
+    {
+      "category": "Hair Accessories",
+      "name": "Hair Accessories",
+      "image": "/assets/images/products/hair04.jpg"
+    },
+    {
+      "category": "Hair Accessories",
+      "name": "Hair Accessories",
+      "image": "/assets/images/products/hair05.jpg"
+    },
+    {
+      "category": "Hair Accessories",
+      "name": "Hair Accessories",
+      "image": "/assets/images/products/hair06.jpg"
+    },
+    {
+      "category": "Hair Accessories",
+      "name": "Hair Accessories",
+      "image": "/assets/images/products/hair07.jpg"
+    },
+    {
+      "category": "Hair Accessories",
+      "name": "Hair Accessories",
+      "image": "/assets/images/products/hair08.jpg"
+    },
+    {
+      "category": "Necklaces",
+      "name": "Necklaces",
+      "image": "/assets/images/products/necklaces01.jpg"
+    },
+    {
+      "category": "Necklaces",
+      "name": "Necklaces",
+      "image": "/assets/images/products/necklaces02.jpg"
+    },
+    {
+      "category": "Necklaces",
+      "name": "Necklaces",
+      "image": "/assets/images/products/necklaces03.jpg"
+    },
+    {
+      "category": "Necklaces",
+      "name": "Necklaces",
+      "image": "/assets/images/products/necklaces04.jpg"
+    },
+    {
+      "category": "Necklaces",
+      "name": "Necklaces",
+      "image": "/assets/images/products/necklaces05.jpg"
+    },
+    {
+      "category": "Necklaces",
+      "name": "Necklaces",
+      "image": "/assets/images/products/necklaces06.jpg"
+    },
+    {
+      "category": "Necklaces",
+      "name": "Necklaces",
+      "image": "/assets/images/products/necklaces07.jpg"
+    },
+    {
+      "category": "Necklaces",
+      "name": "Necklaces",
+      "image": "/assets/images/products/necklaces08.jpg"
+    },
+    {
+      "category": "Rings",
+      "name": "Rings",
+      "image": "/assets/images/products/rings01.jpg"
+    },
+    {
+      "category": "Rings",
+      "name": "Rings",
+      "image": "/assets/images/products/rings02.jpg"
+    },
+    {
+      "category": "Rings",
+      "name": "Rings",
+      "image": "/assets/images/products/rings03.jpg"
+    },
+    {
+      "category": "Rings",
+      "name": "Rings",
+      "image": "/assets/images/products/rings04.jpg"
+    },
+    {
+      "category": "Rings",
+      "name": "Rings",
+      "image": "/assets/images/products/rings05.jpg"
+    },
+    {
+      "category": "Rings",
+      "name": "Rings",
+      "image": "/assets/images/products/rings06.jpg"
+    },
+    {
+      "category": "Rings",
+      "name": "Rings",
+      "image": "/assets/images/products/rings07.jpg"
+    },
+    {
+      "category": "Rings",
+      "name": "Rings",
+      "image": "/assets/images/products/rings08.jpg"
+    },
+    {
+      "category": "Others",
+      "name": "Others",
+      "image": "/assets/images/products/others01.jpg"
+    },
+    {
+      "category": "Others",
+      "name": "Others",
+      "image": "/assets/images/products/others02.jpg"
+    },
+    {
+      "category": "Others",
+      "name": "Others",
+      "image": "/assets/images/products/others03.jpg"
+    },
+    {
+      "category": "Others",
+      "name": "Others",
+      "image": "/assets/images/products/others04.jpg"
+    },
+    {
+      "category": "Others",
+      "name": "Others",
+      "image": "/assets/images/products/others05.jpg"
+    },
+    {
+      "category": "Others",
+      "name": "Others",
+      "image": "/assets/images/products/others06.jpg"
+    },
+    {
+      "category": "Others",
+      "name": "Others",
+      "image": "/assets/images/products/others07.jpg"
+    },
+    {
+      "category": "Others",
+      "name": "Others",
+      "image": "/assets/images/products/others08.jpg"
+    }
+  ]
+}
