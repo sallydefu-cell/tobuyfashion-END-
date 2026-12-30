@@ -193,7 +193,7 @@
     var params = new URLSearchParams(window.location.search);
     var subject = params.get("subject");
     if (subject) {
-      var msg = form.querySelector("#f-products");
+      var msg = form.querySelector("#content");
       if (msg && !msg.value) msg.value = "Hello, I would like a quotation for: " + subject + ".";
     }
   } catch (err) { /* ignore */ }
