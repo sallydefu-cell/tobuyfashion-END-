@@ -28,7 +28,7 @@
 
 backend:
   name: github
-  repo: sallydefu-cell/tobuyfashion-END   # <-- replace with your GitHub repo
+  repo: your-github-username/tobuyfashion-site   # <-- replace with your GitHub repo
   branch: main
 
 media_folder: "assets/uploads"
@@ -159,5 +159,3 @@ collections:
           - { label: "Email", name: "contact_email", widget: "string" }
           - { label: "WhatsApp", name: "contact_whatsapp", widget: "string", required: false }
           - { label: "Website", name: "contact_website", widget: "string", required: false }
-          - { label: "QR Code Image 1", name: "contact_qr", widget: "image", required: false, hint: "Upload the first QR code — it replaces the left placeholder box." }
-          - { label: "QR Code Image 2", name: "contact_qr2", widget: "image", required: false, hint: "Upload the second QR code (e.g. WeChat) — it replaces the right placeholder box." }

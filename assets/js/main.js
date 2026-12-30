@@ -174,7 +174,7 @@
           pdNext.textContent = "Next Product";
           /* Online Inquiry → Contact Us 询盘表单；Email Us → mailto */
           pdInquiry.href = "contact.html?subject=" + encodeURIComponent(p.name);
-          if (pdMail) pdMail.href = "mailto:inquiry@tobuyfashion.com?subject=" + encodeURIComponent("Inquiry: " + p.name);
+          if (pdMail) pdMail.href = "mailto:sales@tobuyfashion.com?subject=" + encodeURIComponent("Inquiry: " + p.name);
         }
         show(idx);
       })
@@ -228,7 +228,7 @@
         setStatus("ok", "Thank you — your inquiry has been sent. We will reply by email or WhatsApp. (First-time senders: please check your inbox to confirm the FormSubmit activation email.)");
       })
       .catch(function () {
-        setStatus("err", "Something went wrong sending your inquiry. Please email us directly at inquiry@tobuyfashion.com.");
+        setStatus("err", "Something went wrong sending your inquiry. Please email us directly at sales@tobuyfashion.com.");
       })
       .finally(function () {
         if (btn) { btn.disabled = false; btn.textContent = "Send Inquiry"; }

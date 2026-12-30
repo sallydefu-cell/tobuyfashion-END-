@@ -101,6 +101,6 @@ tobuyfashion-site/
 
 ### After go-live checklist
 
-1. Replace `inquiry@tobuyfashion.com` if you use a different sales inbox (appears in `contact.html` form action, `main.js` fallback message, and all pages), then send a test inquiry — FormSubmit requires one-time email activation on first submission.
+1. Replace `sales@tobuyfashion.com` if you use a different sales inbox (appears in `contact.html` form action, `main.js` fallback message, and all pages), then send a test inquiry — FormSubmit requires one-time email activation on first submission.
 2. Upload the 36 product images via the CMS (gray placeholders show until then), and fill in the company address / WhatsApp in the Contact collection.
 3. Submit `https://tobuyfashion.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
