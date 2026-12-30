@@ -223,9 +223,16 @@
       headers: { Accept: "application/json" }
     })
       .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        form.reset();
-        setStatus("ok", "Thank you — your inquiry has been sent. We will reply by email or WhatsApp. (First-time senders: please check your inbox to confirm the FormSubmit activation email.)");
+        /* FormSubmit may answer HTTP 500 with a JSON body of
+           {"success":"true"} — treat either signal as success */
+        return r.json().catch(function () { return {}; }).then(function (data) {
+          if (r.ok || data.success === true || data.success === "true") {
+            form.reset();
+            setStatus("ok", "Thank you — your inquiry has been sent. We will reply by email or WhatsApp.");
+          } else {
+            throw new Error(data.message || "Form submission failed.");
+          }
+        });
       })
       .catch(function () {
         setStatus("err", "Something went wrong sending your inquiry. Please email us directly at sales@tobuyfashion.com.");
