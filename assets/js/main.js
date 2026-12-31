@@ -192,41 +192,38 @@
     }
   } catch (err) { /* detail page is non-critical */ }
 
-  /* ---------- 5. inquiry forms (class-based; supports multiple forms) ---------- */
-  function bindInquiryForm(form) {
-    if (!form || form.getAttribute("data-bound") === "1") return;
-    form.setAttribute("data-bound", "1");
-
-    /* Online Inquiry 带 ?subject= 进入时，预填该表单的 Content 框 */
-    try {
-      var params = new URLSearchParams(window.location.search);
-      var subject = params.get("subject");
-      if (subject) {
-        var msg = form.querySelector("#content");
-        if (msg && !msg.value) msg.value = "Hello, I would like a quotation for: " + subject + ".";
-      }
-    } catch (err) { /* ignore */ }
-
-    /* status element: per-form .form-status, fallback to #form-status */
-    var statusBox = form.querySelector(".form-status");
-    if (!statusBox && form.id === "inquiry-form") {
-      statusBox = document.getElementById("form-status");
+  /* ---------- 5. inquiry forms (isolated IIFE; direct bind + delegation fallback) ---------- */
+  (function () {
+    var LOG = "[inquiry-form]";
+    function log() {
+      try {
+        var args = [LOG];
+        for (var i = 0; i < arguments.length; i++) args.push(arguments[i]);
+        console.log.apply(console, args);
+      } catch (err) { /* logging must never break submission */ }
     }
 
-    function setStatus(cls, text) {
-      if (!statusBox) return;
-      statusBox.className = "form-status " + cls;
-      statusBox.textContent = text;
-    }
+    /* shared submit logic — never throws synchronously */
+    function handleSubmit(form, e) {
+      log("submit event fired on", form.id || form.className || "form");
 
-    form.addEventListener("submit", function (e) {
       /* Honeypot filled => silent accept */
       var hp = form.querySelector('input[name="_gotcha"]');
-      if (hp && hp.value) { e.preventDefault(); return; }
+      if (hp && hp.value) {
+        log("honeypot tripped — silent return, no request sent");
+        e.preventDefault();
+        return;
+      }
 
-      if (!form.checkValidity()) return; /* native validation */
+      if (!form.checkValidity()) {
+        log("checkValidity() = false — native validation will show hints");
+        return; /* let the browser show native validation bubbles */
+      }
+      log("checkValidity() = true");
 
-      e.preventDefault();
+      e.preventDefault(); /* never use native navigation submit */
+      log("starting fetch →", form.action);
+
       var btn = form.querySelector('button[type="submit"]');
       if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
 
@@ -236,31 +233,86 @@
         headers: { Accept: "application/json" }
       })
         .then(function (r) {
-          /* FormSubmit may answer HTTP 500 with a JSON body of
-             {"success":"true"} — treat either signal as success */
-          return r.json().catch(function () { return {}; }).then(function (data) {
+          log("response HTTP", r.status);
+          return r.text().then(function (text) {
+            log("response body:", text.slice(0, 200));
+            var data = {};
+            try { data = JSON.parse(text); } catch (err) { log("response is not JSON"); }
             if (r.ok || data.success === true || data.success === "true") {
               form.reset();
-              setStatus("ok", "Thank you — your inquiry has been sent. We will reply by email or WhatsApp.");
+              setStatus(form, "ok", "Thank you — your inquiry has been sent. We will reply by email or WhatsApp.");
             } else {
               throw new Error(data.message || "Form submission failed.");
             }
           });
         })
-        .catch(function () {
-          setStatus("err", "Something went wrong sending your inquiry. Please email us directly at sales@tobuyfashion.com.");
+        .catch(function (err) {
+          log("submit failed:", (err && err.message) || err);
+          setStatus(form, "err", "Something went wrong sending your inquiry. Please email us directly at sales@tobuyfashion.com.");
         })
         .finally(function () {
           if (btn) { btn.disabled = false; btn.textContent = "Send Inquiry"; }
         });
-    });
-  }
+    }
 
-  try {
-    /* bind every inquiry form on the page: by class, or by the legacy id.
-       A comma selector returns each matching element once, so a form that
-       has both class and id is still bound exactly once. */
-    var inquiryForms = document.querySelectorAll("form.inquiry-form, form#inquiry-form");
-    inquiryForms.forEach(bindInquiryForm);
-  } catch (err) { /* form binding must never break other modules */ }
+    function setStatus(form, cls, text) {
+      var box = form.querySelector(".form-status");
+      if (!box && form.id === "inquiry-form") box = document.getElementById("form-status");
+      if (!box) { log("no status box found on page"); return; }
+      box.className = "form-status " + cls;
+      box.textContent = text;
+    }
+
+    function bindInquiryForm(form) {
+      if (!form) return;
+      if (form.getAttribute("data-bound") === "1") {
+        log("skip — already bound:", form.id || form.className);
+        return;
+      }
+      form.setAttribute("data-bound", "1");
+      log("bound:", form.id || form.className, "→", form.action);
+
+      /* prefill Content from ?subject= — must never block binding */
+      try {
+        var subject = new URLSearchParams(window.location.search).get("subject");
+        if (subject) {
+          var msg = form.querySelector("#content");
+          if (msg && !msg.value) {
+            msg.value = "Hello, I would like a quotation for: " + subject + ".";
+            log("prefilled #content from ?subject=");
+          }
+        }
+      } catch (err) { log("prefill skipped:", (err && err.message) || err); }
+
+      form.addEventListener("submit", function (e) { handleSubmit(form, e); });
+    }
+
+    function bindAll() {
+      try {
+        var forms = document.querySelectorAll("form.inquiry-form, form#inquiry-form");
+        log("found", forms.length, "inquiry form(s) on page");
+        forms.forEach(bindInquiryForm);
+      } catch (err) {
+        log("bindAll error:", (err && err.message) || err);
+      }
+    }
+
+    /* DOM-ready guard: safe even if defer is ever removed */
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bindAll);
+    } else {
+      bindAll();
+    }
+
+    /* Delegation fallback (capture phase): if a submit reaches an UNBOUND
+       inquiry form, handle it here. This guarantees submission works even
+       if direct binding was skipped, raced, or bound a duplicate node. */
+    document.addEventListener("submit", function (e) {
+      var t = e.target;
+      if (!t || !t.matches || !t.matches("form.inquiry-form, form#inquiry-form")) return;
+      if (t.getAttribute("data-bound") === "1") return; /* direct listener handles it */
+      log("delegation fallback caught submit on unbound form");
+      handleSubmit(t, e);
+    }, true);
+  })();
 })();
