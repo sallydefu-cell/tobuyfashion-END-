@@ -107,9 +107,11 @@
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_captcha" value="false">
 
-            <!-- Honeypot anti-spam: humans never see or fill this field -->
+            <!-- Honeypot anti-spam: hidden off-screen, with autofill-resistant
+                 attributes so password managers / form autofill extensions
+                 never fill it (autocomplete="off" alone is ignored by them) -->
             <div class="hp-field" aria-hidden="true">
-              <label>Do not fill this field<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+              <label>Do not fill this field<input type="text" name="_gotcha" tabindex="-1" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other"></label>
             </div>
 
             <div class="field">

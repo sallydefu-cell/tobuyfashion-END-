@@ -207,10 +207,10 @@
     function handleSubmit(form, e) {
       log("submit event fired on", form.id || form.className || "form");
 
-      /* Honeypot filled => silent accept */
+      /* Honeypot filled => silent accept (bot) */
       var hp = form.querySelector('input[name="_gotcha"]');
       if (hp && hp.value) {
-        log("honeypot tripped — silent return, no request sent");
+        log("honeypot tripped — silent return, no request sent. Value was:", JSON.stringify(hp.value.slice(0, 40)));
         e.preventDefault();
         return;
       }
@@ -271,6 +271,26 @@
       }
       form.setAttribute("data-bound", "1");
       log("bound:", form.id || form.className, "→", form.action);
+
+      /* Autofill/password-manager extensions love to fill off-screen text
+         inputs. Real bots only set .value via JS and never interact with
+         the page — so we clear the honeypot whenever a HUMAN signal occurs
+         (bind time, user focuses any field, shortly after load). A value
+         that survives all three is treated as a bot at submit time. */
+      var hpInput = form.querySelector('input[name="_gotcha"]');
+      function clearHoneypot(reason) {
+        if (hpInput && hpInput.value) {
+          log("honeypot auto-filled — cleared (" + reason + "):", JSON.stringify(hpInput.value.slice(0, 40)));
+          hpInput.value = "";
+        }
+      }
+      try {
+        clearHoneypot("at bind");
+        form.addEventListener("focusin", function () { clearHoneypot("user focused a field"); });
+        window.addEventListener("load", function () {
+          setTimeout(function () { clearHoneypot("after page load"); }, 1500);
+        });
+      } catch (err) { /* ignore */ }
 
       /* prefill Content from ?subject= — must never block binding */
       try {
