@@ -734,3 +734,27 @@ ul, ol { padding-left: 1.25em; margin: 0 0 var(--space-4); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- WhatsApp floating chat button (site-wide, all pages) ---------- */
+.wa-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 999;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .22);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.wa-float:hover { transform: scale(1.07); box-shadow: 0 6px 18px rgba(0, 0, 0, .28); }
+.wa-float svg { width: 28px; height: 28px; fill: #ffffff; }
+
+@media (max-width: 640px) {
+  .wa-float { width: 46px; height: 46px; right: 14px; bottom: 14px; }
+  .wa-float svg { width: 24px; height: 24px; }
+}
