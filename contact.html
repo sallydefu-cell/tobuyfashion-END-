@@ -100,12 +100,11 @@
                 
         <div class="form-card">
           <h2 id="form-heading" style="font-size:1.3rem">Send an Inquiry</h2>
-          <form id="inquiry-form" class="inquiry-form" action="https://formsubmit.co/ajax/acc71798bdc724a4c10ed2fba2981bcc" method="POST">
+          <form id="inquiry-form" class="inquiry-form" action="https://api.web3forms.com/submit" method="POST">
 
-            <!-- FormSubmit settings -->
-            <input type="hidden" name="_subject" value="New Inquiry from tobuyfashion.com">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
+            <!-- Web3Forms settings: get your free access key at https://web3forms.com -->
+            <input type="hidden" name="access_key" value="4191b019-fe84-4864-bc6b-e3da8dbef603">
+            <input type="hidden" name="subject" value="New Inquiry from tobuyfashion.com">
 
             <!-- Honeypot anti-spam: hidden off-screen, with autofill-resistant
                  attributes so password managers / form autofill extensions

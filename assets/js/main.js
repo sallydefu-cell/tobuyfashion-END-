@@ -7,8 +7,9 @@
       category filter tabs
    4. Product detail page (product.html?index=N)
    5. Inquiry forms: every form.inquiry-form / form#inquiry-form on the page
-      gets honeypot + validity + AJAX-to-FormSubmit handling. Modules are
-      try/catch-isolated so one failing module can never break the others.
+      gets honeypot + validity + AJAX-to-Web3Forms (JSON API) handling.
+      Modules are try/catch-isolated so one failing module can never
+      break the others.
    Data shapes:
      content/<page>.json  -> { "key": "text", ... }          (flat, CMS-edited)
      products.json        -> { "products": [{category,name,image}, ...] }
@@ -227,10 +228,24 @@
       var btn = form.querySelector('button[type="submit"]');
       if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
 
+      /* Web3Forms JSON API: send all fields except the local honeypot
+         (_gotcha is checked above and is not part of the payload) */
+      var payload = {};
+      try {
+        var fd = new FormData(form);
+        fd.forEach(function (value, key) {
+          if (key === "_gotcha") return;
+          payload[key] = value;
+        });
+      } catch (err) {
+        log("could not read form data:", (err && err.message) || err);
+      }
+      log("request payload keys:", Object.keys(payload).join(", "));
+
       fetch(form.action, {
         method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" }
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
       })
         .then(function (r) {
           log("response HTTP", r.status);
@@ -238,6 +253,8 @@
             log("response body:", text.slice(0, 200));
             var data = {};
             try { data = JSON.parse(text); } catch (err) { log("response is not JSON"); }
+            /* Web3Forms answers {"success":true,"message":...}; accept it
+               even on a non-200 status, same as a plain r.ok */
             if (r.ok || data.success === true || data.success === "true") {
               form.reset();
               setStatus(form, "ok", "Thank you — your inquiry has been sent. We will reply by email or WhatsApp.");
@@ -247,7 +264,7 @@
           });
         })
         .catch(function (err) {
-          log("submit failed:", (err && err.message) || err);
+          log("submit failed (network or API error):", (err && err.message) || err);
           setStatus(form, "err", "Something went wrong sending your inquiry. Please email us directly at sales@tobuyfashion.com.");
         })
         .finally(function () {
