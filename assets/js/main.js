@@ -242,6 +242,12 @@
       }
       log("request payload keys:", Object.keys(payload).join(", "));
 
+      /* Guard: if the key is still the placeholder, the form will 400.
+         Point the maintainer at the single place to fix it. */
+      if (payload.access_key === "YOUR_WEB3FORMS_ACCESS_KEY") {
+        log("ERROR: access_key is still the placeholder — replace it in contact.html (the hidden field, single source of truth). Submission will fail until then.");
+      }
+
       fetch(form.action, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
